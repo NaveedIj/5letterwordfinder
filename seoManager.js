@@ -326,3 +326,65 @@
         }
     }
 })();
+
+// Accessible navigation dropdowns (click/touch, keyboard, Escape, outside click)
+(function () {
+    if (window.__navDropdownInit) return;
+    window.__navDropdownInit = true;
+
+    function initDropdowns() {
+        const dropdowns = document.querySelectorAll('.nav-dropdown');
+        if (!dropdowns.length) return;
+
+        function closeAll(except) {
+            dropdowns.forEach(function (dd) {
+                if (dd !== except) {
+                    dd.classList.remove('open');
+                    const btn = dd.querySelector('.nav-dropdown-toggle');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        dropdowns.forEach(function (dd, idx) {
+            const btn = dd.querySelector('.nav-dropdown-toggle');
+            const menu = dd.querySelector('.nav-dropdown-menu');
+            if (!btn || !menu) return;
+
+            if (!menu.id) menu.id = 'nav-dropdown-menu-' + idx;
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-controls', menu.id);
+
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = dd.classList.contains('open');
+                closeAll(dd);
+                dd.classList.toggle('open', !isOpen);
+                btn.setAttribute('aria-expanded', String(!isOpen));
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAll(null);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                const openDd = document.querySelector('.nav-dropdown.open');
+                if (openDd) {
+                    const btn = openDd.querySelector('.nav-dropdown-toggle');
+                    closeAll(null);
+                    if (btn) btn.focus();
+                }
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDropdowns);
+    } else {
+        initDropdowns();
+    }
+})();

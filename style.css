@@ -375,7 +375,8 @@ body.theme-light .brand-container:hover .brand-name {
     transition: transform 0.2s ease;
 }
 
-.nav-dropdown:hover .nav-dropdown-toggle .arrow {
+.nav-dropdown:hover .nav-dropdown-toggle .arrow,
+.nav-dropdown.open .nav-dropdown-toggle .arrow {
     transform: rotate(180deg);
 }
 
@@ -396,7 +397,8 @@ body.theme-light .brand-container:hover .brand-name {
     z-index: 2050;
 }
 
-.nav-dropdown:hover .nav-dropdown-menu {
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown.open .nav-dropdown-menu {
     display: flex;
 }
 

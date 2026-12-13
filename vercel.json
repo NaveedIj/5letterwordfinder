@@ -3,6 +3,10 @@
     {
       "source": "/ai-word-solver",
       "destination": "/ai-word-solver.html"
+    },
+    {
+      "source": "/game",
+      "destination": "/game.html"
     }
   ],
   "redirects": [
@@ -14,6 +18,11 @@
     {
       "source": "/ai-word-solver.html",
       "destination": "/ai-word-solver",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/es/",
       "permanent": true
     }
   ],
