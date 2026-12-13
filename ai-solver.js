@@ -9,7 +9,7 @@
  */
 
 (function () {
-    const fullList = typeof wordList !== 'undefined' ? wordList : [];
+    let fullList = typeof wordList !== 'undefined' ? [...wordList] : [];
 
     const patternInput = document.getElementById('aiPatternInput');
     const startsWithInput = document.getElementById('aiStartsWith');
@@ -298,7 +298,35 @@
         });
     }
 
+    async function loadFiveLetterDataset() {
+        try {
+            const response = await fetch('/data/scrabble.json');
+            if (!response.ok) throw new Error('5-letter dataset fetch failed');
+            const fiveLetterWords = await response.json();
+            if (!Array.isArray(fiveLetterWords)) return;
+
+            const merged = new Set(
+                fullList
+                    .filter(w => typeof w === 'string')
+                    .map(w => w.trim().toLowerCase())
+                    .filter(Boolean)
+            );
+            for (let i = 0; i < fiveLetterWords.length; i++) {
+                const w = fiveLetterWords[i];
+                if (typeof w === 'string') {
+                    const normalized = w.trim().toLowerCase();
+                    if (normalized.length === 5) merged.add(normalized);
+                }
+            }
+            fullList = Array.from(merged);
+            solveWords();
+        } catch (err) {
+            console.warn('Could not load 5-letter dataset:', err);
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         solveWords();
+        loadFiveLetterDataset();
     });
 })();

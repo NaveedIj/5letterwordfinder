@@ -184,8 +184,8 @@ function applyTheme() {
     const s = getSettings();
     document.body.className = s.theme === 'light' ? 'theme-light' : 'theme-dark';
     if (!s.animations) document.body.classList.add('animations-disabled');
-    elements.darkModeToggle.checked = s.theme === 'dark';
-    elements.soundToggle.checked = s.sound;
+    if (elements.darkModeToggle) elements.darkModeToggle.checked = s.theme === 'dark';
+    if (elements.soundToggle) elements.soundToggle.checked = s.sound;
     document.getElementById('hardModeToggle').checked = s.hardMode;
     document.getElementById('animationsToggle').checked = s.animations;
 }
@@ -532,12 +532,16 @@ elements.closeNavBtn.onclick = () => toggleNav(false);
 elements.navOverlay.onclick = () => toggleNav(false);
 elements.settingsBtn.onclick = () => elements.settingsModal.classList.add('active');
 document.getElementById('closeSettingsBtn').onclick = () => elements.settingsModal.classList.remove('active');
-document.getElementById('menuDailyBtn').onclick = () => { initGame('daily'); toggleNav(false); };
-document.getElementById('menuFreeBtn').onclick = () => { initGame('free'); toggleNav(false); };
-document.getElementById('menuHowToBtn').onclick = () => { elements.howToModal.classList.add('active'); toggleNav(false); };
+const menuDailyBtn = document.getElementById('menuDailyBtn');
+if (menuDailyBtn) menuDailyBtn.onclick = () => { initGame('daily'); toggleNav(false); };
+const menuFreeBtn = document.getElementById('menuFreeBtn');
+if (menuFreeBtn) menuFreeBtn.onclick = () => { initGame('free'); toggleNav(false); };
+const menuHowToBtn = document.getElementById('menuHowToBtn');
+if (menuHowToBtn) menuHowToBtn.onclick = () => { elements.howToModal.classList.add('active'); toggleNav(false); };
 elements.onboardDoneBtn.onclick = () => elements.howToModal.classList.remove('active');
 document.getElementById('closeHowToBtn').onclick = () => elements.howToModal.classList.remove('active');
-document.getElementById('menuStatsBtn').onclick = () => { elements.statsModal.classList.add('active'); toggleNav(false); };
+const menuStatsBtn = document.getElementById('menuStatsBtn');
+if (menuStatsBtn) menuStatsBtn.onclick = () => { elements.statsModal.classList.add('active'); toggleNav(false); };
 document.getElementById('closeStatsBtn').onclick = () => elements.statsModal.classList.remove('active');
 document.getElementById('closeGameOverBtn').onclick = () => elements.gameOverModal.classList.remove('active');
 document.getElementById('shareBtn').onclick = copyResults;
@@ -565,11 +569,11 @@ document.getElementById('resetStatsBtn').onclick = () => {
     }
 };
 
-elements.darkModeToggle.onchange = (e) => {
+if (elements.darkModeToggle) elements.darkModeToggle.onchange = (e) => {
     const s = getSettings(); s.theme = e.target.checked ? 'dark' : 'light';
     saveSettings(s); applyTheme();
 };
-elements.soundToggle.onchange = (e) => {
+if (elements.soundToggle) elements.soundToggle.onchange = (e) => {
     const s = getSettings(); s.sound = e.target.checked;
     saveSettings(s);
 };
